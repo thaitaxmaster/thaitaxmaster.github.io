@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai Tax Master - คำนวณภาษีไทยอัจฉริยะ</title>
+    <meta name="description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้ พร้อมคำแนะนำตามอาชีพ">
+    <meta name="keywords" content="ภาษี, คำนวณภาษี, ภาษีไทย, ลดหย่อนภาษี, RMF, SSF, Thai ESG">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Thai Tax Master - คำนวณภาษีไทยอัจฉริยะ">
+    <meta property="og:description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thaitaxmaster.github.io">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231E3A8A'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E฿%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E3A8A;
+            --primary-light: #3B82F6;
+            --gold: #FBBF24;
+            --gold-dark: #F59E0B;
+            --success: #10B981;
+            --bg: #FAFBFC;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background gradient mesh */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 16px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold-dark);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold-dark);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            max-width: 540px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 24px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(30, 58, 138, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text);
+            padding: 16px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hero-stat strong {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .hero-stat span {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-frame {
+            width: 280px;
+            height: 560px;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            transform: rotate(-3deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(-3deg) translateY(0); }
+            50% { transform: rotate(-3deg) translateY(-10px); }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #FAFBFC 0%, #EFF6FF 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            padding: 20px 16px;
+        }
+
+        .phone-screen .status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            padding: 0 8px;
+        }
+
+        .phone-screen .app-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            padding: 20px 16px;
+            color: white;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .phone-screen .greeting {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .phone-screen .amount {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .phone-screen .label {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        .phone-screen .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .phone-screen .mini-card {
+            background: white;
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .phone-screen .mini-card .icon {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .phone-screen .mini-card .value {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .phone-screen .mini-card .text {
+            font-size: 9px;
+            color: var(--text-light);
+        }
+
+        .phone-screen .pro-badge {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 14px;
+            padding: 12px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-light);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 17px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-light);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon.blue { background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(30, 58, 138, 0.15)); }
+        .feature-icon.green { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.15)); }
+        .feature-icon.gold { background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2)); }
+        .feature-icon.red { background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15)); }
+        .feature-icon.purple { background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(126, 34, 206, 0.15)); }
+        .feature-icon.teal { background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(13, 148, 136, 0.15)); }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            border: 2px solid var(--border);
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            color: white;
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.3);
+        }
+
+        .pricing-card.featured::before {
+            content: '⭐ แนะนำ';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .pricing-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            font-family: 'Sora', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .pricing-card .period {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 24px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid currentColor;
+            border-opacity: 0.1;
+        }
+
+        .pricing-card:not(.featured) .pricing-features li {
+            border-bottom-color: var(--border);
+        }
+
+        .pricing-card.featured .pricing-features li {
+            border-bottom-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            font-weight: 800;
+            color: var(--success);
+            font-size: 16px;
+        }
+
+        .pricing-card.featured .pricing-features li::before {
+            color: var(--gold);
+        }
+
+        .pricing-features li.disabled {
+            opacity: 0.4;
+            text-decoration: line-through;
+        }
+
+        .pricing-features li.disabled::before {
+            content: '✗';
+            color: currentColor;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .about-stat {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(30, 58, 138, 0.08));
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .about-stat strong {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Sora', sans-serif;
+            margin-bottom: 4px;
+        }
+
+        .about-stat span {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background: linear-gradient(180deg, var(--bg) 0%, #F3F4F6 100%);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 12px;
+            max-width: 400px;
+        }
+
+        .footer-section h4 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-light);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .phone-mockup {
+                order: -1;
+            }
+            
+            .phone-frame {
+                width: 240px;
+                height: 480px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-links.show-mobile {
+                display: flex;
+            }
+            
+            .nav-cta {
+                display: inline-flex !important;
+            }
+            
+            .nav-links {
+                gap: 16px;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.1s; }
+        .fade-in-delay-2 { animation-delay: 0.2s; }
+        .fade-in-delay-3 { animation-delay: 0.3s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">฿</div>
+                <span>Thai Tax Master</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">ฟีเจอร์</a></li>
+                <li><a href="#pricing">ราคา</a></li>
+                <li><a href="#about">เกี่ยวกับ</a></li>
+                <li><a href="privacy-policy.html">Privacy</a></li>
+                <li><a href="#download" class="nav-cta">ดาวน์โหลด</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content fade-in">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        <span>เปิดตัวเร็วๆ นี้ — Early Adopter!</span>
+                    </div>
+                    <h1>
+                        คำนวณภาษีไทย<br>
+                        <span class="highlight">อัจฉริยะ ง่าย ครบ</span>
+                    </h1>
+                    <p>
+                        แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้ 
+                        พร้อมคำแนะนำตามอาชีพ และ Tax Optimizer ที่ช่วยประหยัดภาษีได้สูงสุด
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#download" class="btn-primary">
+                            <span>📱</span>
+                            <span>ดาวน์โหลดฟรี</span>
+                        </a>
+                        <a href="#features" class="btn-secondary">
+                            <span>✨</span>
+                            <span>ดูฟีเจอร์</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>8</strong>
+                            <span>ประเภทเงินได้</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>20+</strong>
+                            <span>รายการลดหย่อน</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>100%</strong>
+                            <span>ฟรี + Privacy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="phone-mockup fade-in fade-in-delay-2">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="status-bar">
+                                <span>9:41</span>
+                                <span>📶 100%</span>
+                            </div>
+                            <div class="app-header">
+                                <div class="greeting">สวัสดี คุณ Tax Master 👋</div>
+                                <div class="amount">฿24,580</div>
+                                <div class="label">ภาษีปี 2569 (ประมาณ)</div>
+                            </div>
+                            <div class="cards">
+                                <div class="mini-card">
+                                    <div class="icon">💼</div>
+                                    <div class="value">฿800K</div>
+                                    <div class="text">รายได้</div>
+                                </div>
+                                <div class="mini-card">
+                                    <div class="icon">📊</div>
+                                    <div class="value">฿24K</div>
+                                    <div class="text">ภาษี</div>
+                                </div>
+                                <div class="mini-card">
+                                    <div class="icon">💰</div>
+                                    <div class="value">฿180K</div>
+                                    <div class="text">ลดหย่อน</div>
+                                </div>
+                            </div>
+                            <div class="pro-badge">
+                                <span>⭐</span>
+                                <span>อัปเกรด Pro — ฿299 ตลอดชีพ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FEATURES</span>
+                <h2>ทุกสิ่งที่คุณต้องการ<br>เพื่อคำนวณภาษีอย่างมั่นใจ</h2>
+                <p>แอปนี้ออกแบบมาเพื่อให้คนไทยทุกคนคำนวณภาษีได้อย่างถูกต้อง รวดเร็ว และเข้าใจง่าย</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon blue">📊</div>
+                    <h3>คำนวณครบทุกประเภท</h3>
+                    <p>รองรับ 8 ประเภทเงินได้ตามมาตรา 40 รวมถึงเงินเดือน, ฟรีแลนซ์, ค้าขาย, เกษตรกรรม</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon green">💰</div>
+                    <h3>ลดหย่อนครบ 20+ รายการ</h3>
+                    <p>RMF, Thai ESG, ประกันชีวิต, ประกันสุขภาพ, บริจาค, ดอกเบี้ยกู้บ้าน และอื่นๆ</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon gold">✨</div>
+                    <h3>Tax Optimizer อัจฉริยะ</h3>
+                    <p>คำนวณว่าคุณสามารถลดภาษีได้สูงสุดเท่าไร พร้อมแนะนำการลงทุนที่เหมาะกับคุณ</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon purple">👤</div>
+                    <h3>แนะนำตามอาชีพ</h3>
+                    <p>ข้าราชการ, ครู, ฟรีแลนซ์, Content Creator — แต่ละอาชีพมีคำแนะนำที่ต่างกัน</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon teal">🔒</div>
+                    <h3>Privacy 100%</h3>
+                    <p>ข้อมูลภาษีของคุณเก็บบนเครื่องเท่านั้น ไม่ส่งไปไหน ไม่ต้องสมัครสมาชิก</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon red">📄</div>
+                    <h3>Export PDF + CSV</h3>
+                    <p>ส่งออกผลคำนวณเป็นไฟล์ PDF หรือ Excel ส่งให้นักบัญชีได้ทันที</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">PRICING</span>
+                <h2>ใช้ฟรี — อัปเกรดเมื่อต้องการ</h2>
+                <p>ไม่มี subscription ไม่มีค่าใช้จ่ายซ้ำ จ่ายครั้งเดียว ใช้ตลอดชีพ</p>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>ฟรี</h3>
+                    <div class="price">฿0</div>
+                    <div class="period">ตลอดไป</div>
+                    <ul class="pricing-features">
+                        <li>คำนวณภาษีครบทุกประเภท</li>
+                        <li>ลดหย่อน 20+ รายการ</li>
+                        <li>Tax Optimizer ครบ</li>
+                        <li>ประวัติย้อนหลังไม่จำกัด</li>
+                        <li>Export CSV</li>
+                        <li class="disabled">Export PDF</li>
+                        <li class="disabled">Backup/Restore</li>
+                        <li class="disabled">ไม่มีโฆษณา</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">฿299</div>
+                    <div class="period">จ่ายครั้งเดียว ใช้ตลอดชีพ</div>
+                    <ul class="pricing-features">
+                        <li>ทุกฟีเจอร์ใน Free</li>
+                        <li>ไม่มีโฆษณาเลย</li>
+                        <li>Export PDF</li>
+                        <li>Backup & Restore JSON</li>
+                        <li>Priority Support</li>
+                        <li>Early Adopter Badge ⭐</li>
+                        <li>ฟีเจอร์ใหม่ฟรี</li>
+                        <li>อัปเดตตลอดชีพ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-tag">ABOUT</span>
+                    <h2>สร้างด้วย ♥️<br>โดยคนไทย เพื่อคนไทย</h2>
+                    <p>
+                        Thai Tax Master เกิดจากความตั้งใจที่จะช่วยให้คนไทยทุกคนเข้าใจและคำนวณภาษีได้อย่างถูกต้อง 
+                        โดยไม่ต้องเสียค่าใช้จ่ายแพงๆ หรือต้องเป็นผู้เชี่ยวชาญด้านภาษี
+                    </p>
+                    <p>
+                        เราใส่ใจในความเป็นส่วนตัวของคุณ — ข้อมูลภาษีทั้งหมดเก็บไว้บนเครื่องของคุณเท่านั้น 
+                        ไม่ส่งออกไปไหน ไม่ต้องสมัครสมาชิก
+                    </p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <strong>2569</strong>
+                            <span>เปิดตัวปี</span>
+                        </div>
+                        <div class="about-stat">
+                            <strong>100%</strong>
+                            <span>คนไทยพัฒนา</span>
+                        </div>
+                        <div class="about-stat">
+                            <strong>PDPA</strong>
+                            <span>สอดคล้องกฎหมาย</span>
+                        </div>
+                        <div class="about-stat">
+                            <strong>Always</strong>
+                            <span>อัปเดตกฎภาษีล่าสุด</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div style="background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 24px; padding: 40px; color: white; box-shadow: 0 20px 40px rgba(30, 58, 138, 0.3);">
+                        <div style="font-size: 64px; margin-bottom: 16px;">🇹🇭</div>
+                        <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 800;">เพื่อคนไทย</h3>
+                        <p style="opacity: 0.9; line-height: 1.7;">
+                            ออกแบบมาให้เข้ากับระบบภาษีไทยโดยเฉพาะ 
+                            ใช้ภาษาไทยที่เข้าใจง่าย พร้อมคำแนะนำที่ตรงประเด็น
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="download">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">฿</div>
+                        <span>Thai Tax Master</span>
+                    </a>
+                    <p>
+                        แอปคำนวณภาษีไทย — เรียบง่าย ครบครัน ปลอดภัย 
+                        พัฒนาด้วยใจรักโดยคนไทย
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>เนื้อหา</h4>
+                    <ul>
+                        <li><a href="#features">ฟีเจอร์</a></li>
+                        <li><a href="#pricing">ราคา</a></li>
+                        <li><a href="#about">เกี่ยวกับเรา</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>กฎหมาย</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="mailto:thaitaxmaster.app@gmail.com">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span>© 2569 Thai Tax Master. สร้างด้วย ♥️ เพื่อคนไทย</span>
+                <span>
+                    <a href="mailto:thaitaxmaster.app@gmail.com">thaitaxmaster.app@gmail.com</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

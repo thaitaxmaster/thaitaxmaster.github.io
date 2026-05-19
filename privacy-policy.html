@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นโยบายความเป็นส่วนตัว - Thai Tax Master</title>
+    <meta name="description" content="นโยบายความเป็นส่วนตัวของแอป Thai Tax Master สอดคล้องกับ PDPA และ Google Play Developer Policy">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231E3A8A'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E฿%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E3A8A;
+            --primary-light: #3B82F6;
+            --gold: #FBBF24;
+            --gold-dark: #F59E0B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg: #FAFBFC;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 16px 0;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+
+        .back-link:hover {
+            gap: 10px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 16px 32px rgba(16, 185, 129, 0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .updated-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* Highlights */
+        .highlights {
+            margin: 40px 0;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .highlight-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .highlight-icon.blue { background: rgba(59, 130, 246, 0.15); }
+        .highlight-icon.green { background: rgba(16, 185, 129, 0.15); }
+        .highlight-icon.gold { background: rgba(251, 191, 36, 0.2); }
+        .highlight-icon.red { background: rgba(239, 68, 68, 0.15); }
+
+        .highlight-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .highlight-card p {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Content */
+        .content {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid var(--border);
+        }
+
+        .toc {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(30, 58, 138, 0.08));
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .toc h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: section;
+        }
+
+        .toc ol li {
+            counter-increment: section;
+            margin-bottom: 4px;
+        }
+
+        .toc ol li a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+
+        .toc ol li a:hover {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .toc ol li a::before {
+            content: counter(section) ".";
+            color: var(--primary);
+            font-weight: 700;
+            min-width: 24px;
+        }
+
+        h2.section-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2.section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        p {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin: 12px 0 16px 24px;
+        }
+
+        ul li {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .info-box {
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.warning {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: var(--warning);
+        }
+
+        .info-box.info {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: var(--primary-light);
+        }
+
+        .info-box.success {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: var(--success);
+        }
+
+        .info-box p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 32px;
+            border-radius: 20px;
+            margin: 32px 0;
+            box-shadow: 0 16px 32px rgba(30, 58, 138, 0.3);
+        }
+
+        .contact-card h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .contact-email {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.2s;
+        }
+
+        .contact-email:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .link-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .link-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+        }
+
+        .link-item .icon {
+            font-size: 18px;
+        }
+
+        .link-item .info {
+            flex: 1;
+        }
+
+        .link-item .label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .link-item .url {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 24px;
+            }
+
+            .hero {
+                padding: 40px 0 30px;
+            }
+
+            .contact-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">฿</div>
+                <span>Thai Tax Master</span>
+            </a>
+            <a href="index.html" class="back-link">
+                <span>←</span>
+                <span>กลับหน้าหลัก</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-icon">🛡️</div>
+            <h1>นโยบายความเป็นส่วนตัว</h1>
+            <p class="hero-subtitle">ความเป็นส่วนตัวของคุณ สำคัญที่สุดสำหรับเรา</p>
+            <div class="updated-date">
+                <span>📅</span>
+                <span>อัปเดตล่าสุด: 10 พฤษภาคม 2569</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="container">
+        <div class="highlights">
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon blue">☁️</div>
+                    <div>
+                        <h3>ไม่ออกเครื่อง</h3>
+                        <p>ข้อมูลเก็บบนมือถือคุณเท่านั้น</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon green">🚫</div>
+                    <div>
+                        <h3>ไม่มี Tracking</h3>
+                        <p>ไม่ติดตามพฤติกรรมการใช้งาน</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon gold">🗑️</div>
+                    <div>
+                        <h3>ลบได้ทุกเมื่อ</h3>
+                        <p>ควบคุมข้อมูลตัวเองได้เต็มที่</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon red">📺</div>
+                    <div>
+                        <h3>มีโฆษณา (ฟรี)</h3>
+                        <p>Pro = ปิดโฆษณาทั้งหมด</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="container">
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📋 สารบัญ</h2>
+                <ol>
+                    <li><a href="#section-1">ข้อมูลที่แอปเก็บ</a></li>
+                    <li><a href="#section-2">การใช้ข้อมูล</a></li>
+                    <li><a href="#section-3">โฆษณา Google AdMob</a></li>
+                    <li><a href="#section-4">การปิด Ad Personalization</a></li>
+                    <li><a href="#section-5">การเก็บรักษาข้อมูล</a></li>
+                    <li><a href="#section-6">การซื้อ Pro Subscription</a></li>
+                    <li><a href="#section-7">สิทธิของคุณ (PDPA)</a></li>
+                    <li><a href="#section-8">บริการของบุคคลที่สาม</a></li>
+                    <li><a href="#section-9">ข้อจำกัดความรับผิด</a></li>
+                    <li><a href="#section-10">การเปลี่ยนแปลงนโยบาย</a></li>
+                    <li><a href="#section-11">ติดต่อผู้พัฒนา</a></li>
+                </ol>
+            </div>
+
+            <!-- Section 1 -->
+            <h2 class="section-title" id="section-1">1. ข้อมูลที่แอปเก็บ</h2>
+            <p>แอป Thai Tax Master เก็บข้อมูลต่อไปนี้บนเครื่องของคุณเท่านั้น:</p>
+            <ul>
+                <li>ข้อมูลรายได้ที่คุณกรอก</li>
+                <li>ข้อมูลค่าลดหย่อนภาษี</li>
+                <li>ผลการคำนวณภาษี</li>
+                <li>ชื่อรายการที่คุณตั้ง (เช่น "ภาษีปี 2569")</li>
+                <li>การตั้งค่า (Dark Mode, Theme, อาชีพ)</li>
+                <li>สถานะ Pro (ถ้าซื้อแล้ว)</li>
+            </ul>
+            <p>แอปไม่ขอเข้าถึงข้อมูลส่วนบุคคลอื่นๆ เช่น รายชื่อติดต่อ ตำแหน่งที่ตั้ง หรือรูปภาพในเครื่อง</p>
+
+            <!-- Section 2 -->
+            <h2 class="section-title" id="section-2">2. การใช้ข้อมูล</h2>
+            <p>ข้อมูลที่คุณกรอกจะถูกใช้เพื่อ:</p>
+            <ul>
+                <li>คำนวณภาษีตามที่คุณกรอก</li>
+                <li>แสดงผลในแอป</li>
+                <li>สร้างไฟล์ PDF เมื่อคุณกดส่งออก (Pro)</li>
+                <li>เก็บประวัติย้อนหลังเพื่อให้คุณเปรียบเทียบ</li>
+            </ul>
+            <p>แอปไม่นำข้อมูลภาษีของคุณไปใช้เพื่อวัตถุประสงค์อื่น และไม่แชร์ข้อมูลกับบุคคลที่สามใดๆ</p>
+
+            <!-- Section 3 -->
+            <h2 class="section-title" id="section-3">3. โฆษณา Google AdMob</h2>
+            <p>แอปเวอร์ชันฟรีแสดงโฆษณาผ่าน <strong>Google AdMob</strong> เพื่อสนับสนุนการพัฒนาแอป โดย AdMob อาจเก็บข้อมูลต่อไปนี้:</p>
+            
+            <h3>🔹 Advertising ID (Google AAID)</h3>
+            <p style="font-size: 14px; color: var(--text-light);">รหัสไม่ระบุตัวตนสำหรับแสดงโฆษณาที่เหมาะสมกับคุณ</p>
+            
+            <h3>🔹 ข้อมูลอุปกรณ์</h3>
+            <p style="font-size: 14px; color: var(--text-light);">รุ่นมือถือ, ระบบปฏิบัติการ, เวอร์ชัน</p>
+            
+            <h3>🔹 ข้อมูลการแสดงโฆษณา</h3>
+            <p style="font-size: 14px; color: var(--text-light);">จำนวนครั้งที่แสดง, การคลิก (anonymized)</p>
+
+            <div class="info-box warning">
+                <strong>⚠️ หมายเหตุสำคัญ</strong>
+                <p>AdMob เก็บข้อมูลเหล่านี้บน Server ของ Google (ไม่ใช่บนเครื่องคุณ) และไม่เกี่ยวกับข้อมูลภาษีของคุณ</p>
+            </div>
+
+            <div class="info-box success">
+                <strong>💎 อัปเกรด Pro ฿299</strong>
+                <p>ปิดโฆษณาทั้งหมด — AdMob ไม่ทำงาน ไม่เก็บข้อมูลใดๆ</p>
+            </div>
+
+            <!-- Section 4 -->
+            <h2 class="section-title" id="section-4">4. การปิด Ad Personalization</h2>
+            <p>คุณสามารถปิดการ Personalize โฆษณาได้:</p>
+            
+            <h3>📱 บน Android:</h3>
+            <p style="font-size: 14px;">Settings → Google → Ads → "Opt out of Ads Personalization"<br>
+            หรือเลือก "Reset advertising ID" เพื่อรีเซ็ต ID</p>
+            
+            <h3>🌐 หรือไปที่:</h3>
+            <p style="font-size: 14px;">
+                <a href="https://adssettings.google.com" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600;">
+                    https://adssettings.google.com
+                </a>
+            </p>
+
+            <div class="info-box info">
+                <strong>💡 หมายเหตุ</strong>
+                <p>การปิด Personalization จะยังเห็นโฆษณา แต่จะไม่ตรงตามความสนใจของคุณ — หากต้องการไม่เห็นโฆษณาเลย ให้อัปเกรด Pro</p>
+            </div>
+
+            <!-- Section 5 -->
+            <h2 class="section-title" id="section-5">5. การเก็บรักษาข้อมูล</h2>
+            <p>ข้อมูลภาษีทั้งหมดถูกเก็บไว้ใน <strong>Local Storage</strong> ของมือถือคุณ (ใช้ Hive Database) — ไม่มีการส่งออกอินเทอร์เน็ต</p>
+            <p>ข้อมูลจะคงอยู่จนกว่าคุณจะ:</p>
+            <ul>
+                <li>ลบข้อมูลใน Settings</li>
+                <li>ถอนการติดตั้งแอป</li>
+                <li>Clear Storage ของแอปในระบบ Android</li>
+            </ul>
+
+            <!-- Section 6 -->
+            <h2 class="section-title" id="section-6">6. การซื้อ Pro Subscription</h2>
+            <p>การซื้อ "Lifetime Pro ฿299" จัดการผ่าน <strong>Google Play Billing</strong>:</p>
+            <ul>
+                <li>🔐 Google Play เป็นผู้รับชำระเงิน — แอปไม่เห็นข้อมูลบัตร</li>
+                <li>🔐 Google เก็บประวัติการซื้อตามนโยบายของ Google Play</li>
+                <li>🔐 แอปเก็บแค่สถานะ "Pro = true/false" บนเครื่อง</li>
+            </ul>
+            <p>หากต้องการขอคืนเงิน ติดต่อ Google Play Support โดยตรง</p>
+
+            <!-- Section 7 -->
+            <h2 class="section-title" id="section-7">7. สิทธิของคุณ (ตาม PDPA)</h2>
+            <p>คุณมีสิทธิดังต่อไปนี้:</p>
+            <ul>
+                <li>✓ <strong>สิทธิในการเข้าถึงข้อมูล</strong> — ดูข้อมูลในแอปได้ตลอดเวลา</li>
+                <li>✓ <strong>สิทธิในการแก้ไขข้อมูล</strong> — แก้ไขรายการใดก็ได้</li>
+                <li>✓ <strong>สิทธิในการลบข้อมูล</strong> — ลบรายการเดียวหรือทั้งหมด</li>
+                <li>✓ <strong>สิทธิในการคัดค้านการประมวลผล</strong> — ปิดการใช้แอปได้</li>
+                <li>✓ <strong>สิทธิในการเคลื่อนย้ายข้อมูล</strong> — Export PDF/CSV ออกไปได้</li>
+                <li>✓ <strong>สิทธิในการเพิกถอนความยินยอม</strong> — ติดต่อผ่านอีเมลด้านล่าง</li>
+            </ul>
+            <p>ใน Settings → "ลบข้อมูลทั้งหมด" คุณสามารถลบข้อมูลทุกอย่างได้</p>
+
+            <!-- Section 8 -->
+            <h2 class="section-title" id="section-8">8. บริการของบุคคลที่สาม</h2>
+            <p>แอปใช้บริการของบุคคลที่สามต่อไปนี้:</p>
+            
+            <div class="links-grid">
+                <a href="https://fonts.google.com" target="_blank" class="link-item">
+                    <span class="icon">🔤</span>
+                    <div class="info">
+                        <div class="label">Google Fonts</div>
+                        <div class="url">ฟอนต์ Noto Sans Thai</div>
+                    </div>
+                </a>
+                <a href="https://admob.google.com" target="_blank" class="link-item">
+                    <span class="icon">📱</span>
+                    <div class="info">
+                        <div class="label">Google AdMob</div>
+                        <div class="url">แสดงโฆษณา (Free)</div>
+                    </div>
+                </a>
+                <a href="https://play.google.com" target="_blank" class="link-item">
+                    <span class="icon">💳</span>
+                    <div class="info">
+                        <div class="label">Google Play Billing</div>
+                        <div class="url">รับชำระค่า Pro</div>
+                    </div>
+                </a>
+                <a href="https://policies.google.com/privacy" target="_blank" class="link-item">
+                    <span class="icon">🛡️</span>
+                    <div class="info">
+                        <div class="label">Google Privacy Policy</div>
+                        <div class="url">policies.google.com</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Section 9 -->
+            <h2 class="section-title" id="section-9">9. ข้อจำกัดความรับผิด</h2>
+            <p>ผลการคำนวณภาษีในแอปเป็นเพียง "<strong>ประมาณการเบื้องต้น</strong>" ตามอัตราภาษีและกฎหมายในปีภาษี</p>
+            <div class="info-box warning">
+                <strong>⚠️ คำเตือน</strong>
+                <p>ผู้พัฒนาไม่รับผิดชอบต่อความผิดพลาดในการยื่นภาษี กรุณาตรวจสอบความถูกต้องกับกรมสรรพากรก่อนยื่นจริง หรือปรึกษานักบัญชี/ที่ปรึกษาภาษี</p>
+            </div>
+
+            <!-- Section 10 -->
+            <h2 class="section-title" id="section-10">10. การเปลี่ยนแปลงนโยบาย</h2>
+            <p>ผู้พัฒนาอาจปรับปรุงนโยบายนี้ในอนาคต — การเปลี่ยนแปลงสำคัญจะแจ้งในแอปก่อน</p>
+            <p>การใช้แอปต่อไปหลังการอัปเดต = ยอมรับนโยบายใหม่</p>
+
+            <!-- Section 11: Contact -->
+            <h2 class="section-title" id="section-11">11. ติดต่อผู้พัฒนา</h2>
+            <div class="contact-card">
+                <h2 style="color: white; margin-bottom: 12px;">มีคำถาม? ติดต่อเราได้</h2>
+                <p>หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว หรือต้องการใช้สิทธิตาม PDPA สามารถติดต่อผ่านอีเมลด้านล่าง</p>
+                <a href="mailto:thaitaxmaster.app@gmail.com" class="contact-email">
+                    <span>📧</span>
+                    <span>thaitaxmaster.app@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            สอดคล้องกับ <strong>พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</strong><br>
+            และ <strong>Google Play Developer Policy</strong>
+        </p>
+        <p style="margin-top: 16px;">
+            © 2569 Thai Tax Master • <a href="index.html">กลับหน้าหลัก</a>
+        </p>
+    </footer>
+</body>
+</html>
