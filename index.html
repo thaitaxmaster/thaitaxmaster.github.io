@@ -4,23 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thai Tax Master - คำนวณภาษีไทยอัจฉริยะ</title>
-    <meta name="description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้ พร้อมคำแนะนำตามอาชีพ">
+    <meta name="description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้ พร้อมคำแนะนำตามอาชีพ รองรับมือถือและแท็บเล็ต">
     <meta name="keywords" content="ภาษี, คำนวณภาษี, ภาษีไทย, ลดหย่อนภาษี, RMF, SSF, Thai ESG">
-    
+
     <!-- Open Graph -->
     <meta property="og:title" content="Thai Tax Master - คำนวณภาษีไทยอัจฉริยะ">
-    <meta property="og:description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้">
+    <meta property="og:description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้ รองรับมือถือและแท็บเล็ต">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://thaitaxmaster.github.io">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231E3A8A'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E฿%3C/text%3E%3C/svg%3E">
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
         * {
             margin: 0;
@@ -41,9 +41,7 @@
             --white: #FFFFFF;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Noto Sans Thai', 'Sora', sans-serif;
@@ -53,15 +51,11 @@
             overflow-x: hidden;
         }
 
-        /* Background gradient mesh */
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
                 radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.06) 0%, transparent 50%),
                 radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
@@ -78,9 +72,7 @@
         /* Navigation */
         nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -106,8 +98,7 @@
         }
 
         .logo-icon {
-            width: 36px;
-            height: 36px;
+            width: 36px; height: 36px;
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             border-radius: 10px;
             display: flex;
@@ -134,9 +125,7 @@
             transition: color 0.2s;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+        .nav-links a:hover { color: var(--primary); }
 
         .nav-cta {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -153,11 +142,8 @@
             box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4);
         }
 
-        /* Hero Section */
-        .hero {
-            padding: 120px 0 80px;
-            position: relative;
-        }
+        /* Hero */
+        .hero { padding: 120px 0 80px; position: relative; }
 
         .hero-grid {
             display: grid;
@@ -181,8 +167,7 @@
         }
 
         .hero-badge .dot {
-            width: 6px;
-            height: 6px;
+            width: 6px; height: 6px;
             background: var(--gold-dark);
             border-radius: 50%;
             animation: pulse 2s infinite;
@@ -296,14 +281,11 @@
         }
 
         .phone-frame {
-            width: 280px;
-            height: 560px;
+            width: 280px; height: 560px;
             background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
             border-radius: 40px;
             padding: 12px;
-            box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
             position: relative;
             transform: rotate(-3deg);
             animation: float 4s ease-in-out infinite;
@@ -315,8 +297,7 @@
         }
 
         .phone-screen {
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             background: linear-gradient(180deg, #FAFBFC 0%, #EFF6FF 100%);
             border-radius: 30px;
             overflow: hidden;
@@ -375,21 +356,9 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
-        .phone-screen .mini-card .icon {
-            font-size: 16px;
-            margin-bottom: 4px;
-        }
-
-        .phone-screen .mini-card .value {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .phone-screen .mini-card .text {
-            font-size: 9px;
-            color: var(--text-light);
-        }
+        .phone-screen .mini-card .icon { font-size: 16px; margin-bottom: 4px; }
+        .phone-screen .mini-card .value { font-size: 10px; font-weight: 700; color: var(--primary); }
+        .phone-screen .mini-card .text { font-size: 9px; color: var(--text-light); }
 
         .phone-screen .pro-badge {
             background: linear-gradient(135deg, var(--gold), var(--gold-dark));
@@ -404,17 +373,10 @@
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
         }
 
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-            background: white;
-            position: relative;
-        }
+        /* Features */
+        .features { padding: 80px 0; background: white; position: relative; }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
+        .section-header { text-align: center; margin-bottom: 60px; }
 
         .section-tag {
             display: inline-block;
@@ -459,9 +421,7 @@
         .feature-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 4px;
             background: linear-gradient(90deg, var(--primary), var(--primary-light));
             transform: scaleX(0);
@@ -475,13 +435,10 @@
             border-color: var(--primary-light);
         }
 
-        .feature-card:hover::before {
-            transform: scaleX(1);
-        }
+        .feature-card:hover::before { transform: scaleX(1); }
 
         .feature-icon {
-            width: 56px;
-            height: 56px;
+            width: 56px; height: 56px;
             border-radius: 14px;
             display: flex;
             align-items: center;
@@ -510,11 +467,8 @@
             line-height: 1.6;
         }
 
-        /* Pricing Section */
-        .pricing {
-            padding: 80px 0;
-            position: relative;
-        }
+        /* Pricing */
+        .pricing { padding: 80px 0; position: relative; }
 
         .pricing-cards {
             display: grid;
@@ -592,12 +546,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 1px solid currentColor;
-            border-opacity: 0.1;
-        }
-
-        .pricing-card:not(.featured) .pricing-features li {
-            border-bottom-color: var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .pricing-card.featured .pricing-features li {
@@ -611,9 +560,7 @@
             font-size: 16px;
         }
 
-        .pricing-card.featured .pricing-features li::before {
-            color: var(--gold);
-        }
+        .pricing-card.featured .pricing-features li::before { color: var(--gold); }
 
         .pricing-features li.disabled {
             opacity: 0.4;
@@ -625,11 +572,8 @@
             color: currentColor;
         }
 
-        /* About Section */
-        .about {
-            padding: 80px 0;
-            background: white;
-        }
+        /* About */
+        .about { padding: 80px 0; background: white; }
 
         .about-grid {
             display: grid;
@@ -710,13 +654,8 @@
             color: var(--text);
         }
 
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 8px;
-        }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 8px; }
 
         .footer-section ul li a {
             color: var(--text-light);
@@ -725,9 +664,7 @@
             transition: color 0.2s;
         }
 
-        .footer-section ul li a:hover {
-            color: var(--primary);
-        }
+        .footer-section ul li a:hover { color: var(--primary); }
 
         .footer-bottom {
             padding-top: 24px;
@@ -741,56 +678,18 @@
             gap: 12px;
         }
 
-        .footer-bottom a {
-            color: var(--primary);
-            text-decoration: none;
-        }
+        .footer-bottom a { color: var(--primary); text-decoration: none; }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
-            .phone-mockup {
-                order: -1;
-            }
-            
-            .phone-frame {
-                width: 240px;
-                height: 480px;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .nav-links.show-mobile {
-                display: flex;
-            }
-            
-            .nav-cta {
-                display: inline-flex !important;
-            }
-            
-            .nav-links {
-                gap: 16px;
-            }
-            
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-            
-            .hero {
-                padding: 100px 0 60px;
-            }
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .phone-mockup { order: -1; }
+            .phone-frame { width: 240px; height: 480px; }
+            .nav-links { display: none; }
+            .nav-cta { display: inline-flex !important; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .hero { padding: 100px 0 60px; }
         }
 
         /* Animations */
@@ -800,15 +699,10 @@
             animation: fadeIn 0.8s ease-out forwards;
         }
 
-        .fade-in-delay-1 { animation-delay: 0.1s; }
         .fade-in-delay-2 { animation-delay: 0.2s; }
-        .fade-in-delay-3 { animation-delay: 0.3s; }
 
         @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -830,22 +724,23 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content fade-in">
                     <div class="hero-badge">
                         <span class="dot"></span>
-                        <span>เปิดตัวเร็วๆ นี้ — Early Adopter!</span>
+                        <span>เปิดตัวเร็วๆ นี้ — Early Adopter ฿299!</span>
                     </div>
                     <h1>
                         คำนวณภาษีไทย<br>
                         <span class="highlight">อัจฉริยะ ง่าย ครบ</span>
                     </h1>
                     <p>
-                        แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้ 
-                        พร้อมคำแนะนำตามอาชีพ และ Tax Optimizer ที่ช่วยประหยัดภาษีได้สูงสุด
+                        แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ครบทุกประเภทเงินได้
+                        พร้อม Tax Optimizer และคำแนะนำตามอาชีพ —
+                        รองรับทั้งมือถือและแท็บเล็ต
                     </p>
                     <div class="hero-cta">
                         <a href="#download" class="btn-primary">
@@ -868,11 +763,11 @@
                         </div>
                         <div class="hero-stat">
                             <strong>100%</strong>
-                            <span>ฟรี + Privacy</span>
+                            <span>ข้อมูลบนเครื่อง</span>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="phone-mockup fade-in fade-in-delay-2">
                     <div class="phone-frame">
                         <div class="phone-screen">
@@ -883,7 +778,7 @@
                             <div class="app-header">
                                 <div class="greeting">สวัสดี คุณ Tax Master 👋</div>
                                 <div class="amount">฿24,580</div>
-                                <div class="label">ภาษีปี 2569 (ประมาณ)</div>
+                                <div class="label">ภาษีที่ต้องชำระ (ประมาณ)</div>
                             </div>
                             <div class="cards">
                                 <div class="mini-card">
@@ -913,7 +808,7 @@
         </div>
     </section>
 
-    <!-- Features Section -->
+    <!-- Features -->
     <section class="features" id="features">
         <div class="container">
             <div class="section-header">
@@ -921,48 +816,66 @@
                 <h2>ทุกสิ่งที่คุณต้องการ<br>เพื่อคำนวณภาษีอย่างมั่นใจ</h2>
                 <p>แอปนี้ออกแบบมาเพื่อให้คนไทยทุกคนคำนวณภาษีได้อย่างถูกต้อง รวดเร็ว และเข้าใจง่าย</p>
             </div>
-            
+
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon blue">📊</div>
                     <h3>คำนวณครบทุกประเภท</h3>
-                    <p>รองรับ 8 ประเภทเงินได้ตามมาตรา 40 รวมถึงเงินเดือน, ฟรีแลนซ์, ค้าขาย, เกษตรกรรม</p>
+                    <p>รองรับเงินได้ตามมาตรา 40 ทั้งเงินเดือน, ฟรีแลนซ์, ค้าขาย, ค่าเช่า และอื่นๆ</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon green">💰</div>
                     <h3>ลดหย่อนครบ 20+ รายการ</h3>
-                    <p>RMF, Thai ESG, ประกันชีวิต, ประกันสุขภาพ, บริจาค, ดอกเบี้ยกู้บ้าน และอื่นๆ</p>
+                    <p>RMF, SSF, Thai ESG, ประกันชีวิต, ประกันสุขภาพ, PVD, กอช., บริจาค, ดอกเบี้ยกู้บ้าน และอื่นๆ</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon gold">✨</div>
-                    <h3>Tax Optimizer อัจฉริยะ</h3>
-                    <p>คำนวณว่าคุณสามารถลดภาษีได้สูงสุดเท่าไร พร้อมแนะนำการลงทุนที่เหมาะกับคุณ</p>
+                    <h3>Tax Optimizer</h3>
+                    <p>วิเคราะห์การลดหย่อนของคุณ พร้อมแนะนำว่ายังลดหย่อนเพิ่มได้อีกเท่าไร</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon purple">👤</div>
                     <h3>แนะนำตามอาชีพ</h3>
                     <p>ข้าราชการ, ครู, ฟรีแลนซ์, Content Creator — แต่ละอาชีพมีคำแนะนำที่ต่างกัน</p>
                 </div>
-                
+
                 <div class="feature-card">
-                    <div class="feature-icon teal">🔒</div>
-                    <h3>Privacy 100%</h3>
-                    <p>ข้อมูลภาษีของคุณเก็บบนเครื่องเท่านั้น ไม่ส่งไปไหน ไม่ต้องสมัครสมาชิก</p>
+                    <div class="feature-icon teal">📱</div>
+                    <h3>รองรับ Tablet</h3>
+                    <p>Layout ปรับอัตโนมัติให้เหมาะกับหน้าจอใหญ่ ใช้งานสะดวกทั้งมือถือและแท็บเล็ต</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon red">📄</div>
-                    <h3>Export PDF + CSV</h3>
-                    <p>ส่งออกผลคำนวณเป็นไฟล์ PDF หรือ Excel ส่งให้นักบัญชีได้ทันที</p>
+                    <h3>Export PDF + Excel</h3>
+                    <p>ส่งออกผลคำนวณเป็นไฟล์ PDF หรือ Excel/CSV ส่งให้นักบัญชีได้ทันที</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">📁</div>
+                    <h3>ประวัติย้อนหลัง</h3>
+                    <p>บันทึก ค้นหา และปักหมุดการคำนวณ ดูย้อนหลังและเปรียบเทียบได้ไม่จำกัด</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon purple">🎨</div>
+                    <h3>7 ธีมสี + Dark Mode</h3>
+                    <p>ปรับแต่งหน้าตาแอปตามใจชอบ พร้อมโหมดมืดถนอมสายตา</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon teal">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>ข้อมูลภาษีเก็บบนเครื่องเท่านั้น ไม่ส่งขึ้น cloud ไม่ต้องสมัครสมาชิก</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
+    <!-- Pricing -->
     <section class="pricing" id="pricing">
         <div class="container">
             <div class="section-header">
@@ -970,7 +883,7 @@
                 <h2>ใช้ฟรี — อัปเกรดเมื่อต้องการ</h2>
                 <p>ไม่มี subscription ไม่มีค่าใช้จ่ายซ้ำ จ่ายครั้งเดียว ใช้ตลอดชีพ</p>
             </div>
-            
+
             <div class="pricing-cards">
                 <div class="pricing-card">
                     <h3>ฟรี</h3>
@@ -979,27 +892,28 @@
                     <ul class="pricing-features">
                         <li>คำนวณภาษีครบทุกประเภท</li>
                         <li>ลดหย่อน 20+ รายการ</li>
-                        <li>Tax Optimizer ครบ</li>
+                        <li>Tax Optimizer</li>
                         <li>ประวัติย้อนหลังไม่จำกัด</li>
-                        <li>Export CSV</li>
+                        <li>Export Excel/CSV</li>
+                        <li>7 ธีมสี + Dark Mode</li>
                         <li class="disabled">Export PDF</li>
-                        <li class="disabled">Backup/Restore</li>
+                        <li class="disabled">Backup ข้อมูล</li>
                         <li class="disabled">ไม่มีโฆษณา</li>
                     </ul>
                 </div>
-                
+
                 <div class="pricing-card featured">
-                    <h3>Pro</h3>
+                    <h3>Lifetime Pro</h3>
                     <div class="price">฿299</div>
                     <div class="period">จ่ายครั้งเดียว ใช้ตลอดชีพ</div>
                     <ul class="pricing-features">
                         <li>ทุกฟีเจอร์ใน Free</li>
                         <li>ไม่มีโฆษณาเลย</li>
                         <li>Export PDF</li>
-                        <li>Backup & Restore JSON</li>
+                        <li>Backup ข้อมูล (JSON)</li>
                         <li>Priority Support</li>
                         <li>Early Adopter Badge ⭐</li>
-                        <li>ฟีเจอร์ใหม่ฟรี</li>
+                        <li>ฟีเจอร์ใหม่ฟรีตลอดชีพ</li>
                         <li>อัปเดตตลอดชีพ</li>
                     </ul>
                 </div>
@@ -1007,7 +921,7 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section class="about" id="about">
         <div class="container">
             <div class="about-grid">
@@ -1015,18 +929,14 @@
                     <span class="section-tag">ABOUT</span>
                     <h2>สร้างด้วย ♥️<br>โดยคนไทย เพื่อคนไทย</h2>
                     <p>
-                        Thai Tax Master เกิดจากความตั้งใจที่จะช่วยให้คนไทยทุกคนเข้าใจและคำนวณภาษีได้อย่างถูกต้อง 
+                        Thai Tax Master เกิดจากความตั้งใจที่จะช่วยให้คนไทยทุกคนเข้าใจและคำนวณภาษีได้อย่างถูกต้อง
                         โดยไม่ต้องเสียค่าใช้จ่ายแพงๆ หรือต้องเป็นผู้เชี่ยวชาญด้านภาษี
                     </p>
                     <p>
-                        เราใส่ใจในความเป็นส่วนตัวของคุณ — ข้อมูลภาษีทั้งหมดเก็บไว้บนเครื่องของคุณเท่านั้น 
+                        เราใส่ใจในความเป็นส่วนตัวของคุณ — ข้อมูลภาษีทั้งหมดเก็บไว้บนเครื่องของคุณเท่านั้น
                         ไม่ส่งออกไปไหน ไม่ต้องสมัครสมาชิก
                     </p>
                     <div class="about-stats">
-                        <div class="about-stat">
-                            <strong>2569</strong>
-                            <span>เปิดตัวปี</span>
-                        </div>
                         <div class="about-stat">
                             <strong>100%</strong>
                             <span>คนไทยพัฒนา</span>
@@ -1036,8 +946,12 @@
                             <span>สอดคล้องกฎหมาย</span>
                         </div>
                         <div class="about-stat">
+                            <strong>📱+💻</strong>
+                            <span>มือถือ + แท็บเล็ต</span>
+                        </div>
+                        <div class="about-stat">
                             <strong>Always</strong>
-                            <span>อัปเดตกฎภาษีล่าสุด</span>
+                            <span>อัปเดตกฎภาษี</span>
                         </div>
                     </div>
                 </div>
@@ -1046,7 +960,7 @@
                         <div style="font-size: 64px; margin-bottom: 16px;">🇹🇭</div>
                         <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 800;">เพื่อคนไทย</h3>
                         <p style="opacity: 0.9; line-height: 1.7;">
-                            ออกแบบมาให้เข้ากับระบบภาษีไทยโดยเฉพาะ 
+                            ออกแบบมาให้เข้ากับระบบภาษีไทยโดยเฉพาะ
                             ใช้ภาษาไทยที่เข้าใจง่าย พร้อมคำแนะนำที่ตรงประเด็น
                         </p>
                     </div>
@@ -1065,11 +979,11 @@
                         <span>Thai Tax Master</span>
                     </a>
                     <p>
-                        แอปคำนวณภาษีไทย — เรียบง่าย ครบครัน ปลอดภัย 
+                        แอปคำนวณภาษีไทย — เรียบง่าย ครบครัน ปลอดภัย
                         พัฒนาด้วยใจรักโดยคนไทย
                     </p>
                 </div>
-                
+
                 <div class="footer-section">
                     <h4>เนื้อหา</h4>
                     <ul>
@@ -1078,7 +992,7 @@
                         <li><a href="#about">เกี่ยวกับเรา</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-section">
                     <h4>กฎหมาย</h4>
                     <ul>
@@ -1087,9 +1001,9 @@
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <span>© 2569 Thai Tax Master. สร้างด้วย ♥️ เพื่อคนไทย</span>
+                <span>© Thai Tax Master. สร้างด้วย ♥️ เพื่อคนไทย</span>
                 <span>
                     <a href="mailto:thaitaxmaster.app@gmail.com">thaitaxmaster.app@gmail.com</a>
                 </span>
