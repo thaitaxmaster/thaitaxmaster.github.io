@@ -307,10 +307,16 @@ section[id] { scroll-margin-top: 80px; }
 .cta-card::before { content: ""; position: absolute; width: 520px; height: 520px; left: -200px; bottom: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%); }
 .cta-card h2 { position: relative; font-size: clamp(28px, 3.4vw, 38px); font-weight: 800; }
 .cta-card p { position: relative; margin-top: 14px; color: rgba(255, 255, 255, 0.88); font-size: 18px; max-width: 620px; }
+.join-steps { position: relative; list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; max-width: 620px; }
+.join-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.88); }
+.join-steps strong { color: #fff; margin-right: 6px; }
+.join-no { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--gold-grad); color: var(--on-gold); font-weight: 800; font-size: 16px; }
 .cta-actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.cta-mail { position: relative; margin-top: 18px !important; font-size: 15px !important; color: rgba(255, 255, 255, 0.85) !important; }
+.cta-mail strong { color: #fff; user-select: all; }
 .cta-fine { position: relative; margin-top: 20px !important; font-size: 15px !important; color: rgba(255, 255, 255, 0.75) !important; }
 .cta-mark { position: relative; justify-self: center; width: 230px; filter: drop-shadow(0 24px 40px rgba(5, 11, 36, 0.45)); }
-@media (max-width: 860px) { .cta-card { grid-template-columns: minmax(0, 1fr); padding: 40px 26px; text-align: center; } .cta-card p { margin-left: auto; margin-right: auto; } .cta-actions { justify-content: center; } .cta-mark { width: 150px; order: -1; } }
+@media (max-width: 860px) { .cta-card { grid-template-columns: minmax(0, 1fr); padding: 40px 26px; text-align: center; } .cta-card p { margin-left: auto; margin-right: auto; } .cta-actions { justify-content: center; } .join-steps { text-align: left; margin-left: auto; margin-right: auto; } .cta-mark { width: 150px; order: -1; } }
 @media (max-width: 520px) { .cta-card { padding: 36px 20px; } .cta-actions .btn { width: 100%; padding: 12px 16px; } }
 
 /* ===== คำถามพบบ่อย ===== */
