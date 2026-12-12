@@ -1,99 +1,43 @@
-# 🇹🇭 Thai Tax Master
+# Thai Tax Master — เว็บไซต์
 
-> แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย — เรียบง่าย ครบครัน ปลอดภัย
+เว็บไซต์ของแอป **Thai Tax Master** (แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย สำหรับ Android) ให้บริการผ่าน GitHub Pages
 
-[![Website](https://img.shields.io/badge/Website-thaitaxmaster.github.io-blue)](https://thaitaxmaster.github.io)
-[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-green)](https://thaitaxmaster.github.io/privacy-policy.html)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Tablet-orange)]()
-[![Made with](https://img.shields.io/badge/Made%20with-♥️%20by%20Thai-red)]()
+- หน้าแรก: https://thaitaxmaster.github.io/
+- นโยบายความเป็นส่วนตัว: https://thaitaxmaster.github.io/privacy-policy.html
+  (URL นี้ใช้ในหน้า Google Play — **ห้ามเปลี่ยนชื่อไฟล์**)
 
----
+> Thai Tax Master เป็นแอปของนักพัฒนาอิสระ ไม่ใช่แอปหรือเว็บไซต์ของกรมสรรพากรหรือหน่วยงานรัฐ
+> ผลการคำนวณเป็นการประมาณการ — ยื่นแบบจริงที่ efiling.rd.go.th
 
-## 🌐 เว็บไซต์
-
-🏠 **Landing Page:** https://thaitaxmaster.github.io/
-🛡️ **Privacy Policy:** https://thaitaxmaster.github.io/privacy-policy.html
-
----
-
-## 📱 เกี่ยวกับแอป
-
-**Thai Tax Master** คือแอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย ที่ออกแบบมาเพื่อให้คนไทยทุกคนเข้าใจและคำนวณภาษีได้อย่างถูกต้อง รวดเร็ว และเข้าใจง่าย — รองรับทั้งมือถือและแท็บเล็ต
-
-### ✨ ฟีเจอร์หลัก
-
-- 📊 **คำนวณครบทุกประเภทเงินได้** — รองรับเงินได้ตามมาตรา 40
-- 💰 **ลดหย่อนครบ 20+ รายการ** — ส่วนตัว, คู่สมรส, บุตร, บิดามารดา, ประกัน, PVD, RMF, SSF, Thai ESG, กอช., บริจาค และอื่นๆ
-- ✨ **Tax Optimizer** — วิเคราะห์และแนะนำการลดหย่อนเพิ่มเติม
-- 👤 **แนะนำตามอาชีพ** — ข้าราชการ, ครู, ฟรีแลนซ์, Content Creator ฯลฯ
-- 📁 **ประวัติการคำนวณ** — บันทึก ค้นหา ปักหมุด ย้อนหลังไม่จำกัด
-- 🎨 **7 ธีมสี + Dark Mode** — ปรับแต่งตามใจชอบ
-- 📱 **รองรับ Tablet** — Layout ปรับอัตโนมัติสำหรับหน้าจอใหญ่
-- 🔒 **Privacy 100%** — ข้อมูลเก็บบนเครื่องเท่านั้น ไม่ส่งออก ไม่ต้องสมัครสมาชิก
-- 📄 **Export PDF + Excel/CSV** — ส่งให้นักบัญชีได้ทันที
-
-### 💎 Pricing
-
-| แผน | ราคา | รายละเอียด |
-|-----|------|-----------|
-| 🆓 **Free** | ฿0 | ใช้ฟรีตลอดไป (มีโฆษณา) |
-| 💎 **Lifetime Pro** | ฿299 | จ่ายครั้งเดียว ใช้ตลอดชีพ — ปิดโฆษณา + Backup + ฟีเจอร์ใหม่ตลอดชีพ |
-
-> 💡 Pro เป็นการจ่ายครั้งเดียว ไม่ใช่ subscription — ไม่มีค่าใช้จ่ายซ้ำ
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework:** Flutter (Dart)
-- **Local Storage:** Hive Database (ข้อมูลเก็บบนเครื่อง)
-- **Analytics:** Firebase Analytics + Crashlytics (opt-in ผ่าน Consent)
-- **Monetization:** Google AdMob (Free) + Google Play Billing (Pro)
-- **PDF:** Custom PDF generation พร้อมฟอนต์ไทย
-
----
-
-## 📂 Repository Contents
-
-ไฟล์ใน repo นี้ (GitHub Pages):
+## โครงสร้าง
 
 | ไฟล์ | คำอธิบาย |
 |---|---|
-| `index.html` | Landing Page หลัก |
-| `privacy-policy.html` | นโยบายความเป็นส่วนตัว (PDPA + Google Play compliant) |
-| `README.md` | ไฟล์นี้ |
+| `index.html` | หน้าแรก: จุดเด่น, 4 ขั้นตามแบบ ภ.ง.ด.90/91, แบบฉบับจำลอง, ยื่นจริง & ชำระ, ฟีเจอร์, ความเป็นส่วนตัว, ราคา, ร่วมทดสอบ, คำถามพบบ่อย |
+| `privacy-policy.html` | นโยบายความเป็นส่วนตัว — **เนื้อหาต้องตรงกับหน้า "นโยบายความเป็นส่วนตัว" ในแอป** (`lib/screens/privacy_policy_screen.dart`) และวันที่อัปเดตต้องตรงกัน |
+| `404.html` | หน้าไม่พบ (ใช้ path จาก root เพราะ GitHub Pages ใช้กับทุก path) |
+| `assets/css/site.css` | สไตล์ทั้งหมด (สีตามแอป, โหมดมืดตาม `prefers-color-scheme`, มือถือถึง 320px) |
+| `assets/fonts/` | Noto Sans Thai 400–800 (WOFF) ฝังในเว็บ ไม่โหลดจาก Google Fonts — สัญญาอนุญาต SIL OFL (`OFL.txt`) |
+| `assets/img/` | ไอคอนแอป, favicon, ภาพแชร์ลิงก์ `og-image.png` (1200×630) |
+| `assets/img/screens/` | ภาพหน้าจอแอปจริง (WebP 600×1298) |
+| `robots.txt`, `sitemap.xml` | สำหรับเครื่องมือค้นหา |
 
----
+ไม่มีขั้นตอน build — แก้ไฟล์แล้ว push เข้า `main` ได้เลย (GitHub Pages deploy เอง)
 
-## 🔒 ความเป็นส่วนตัว
+## หลักการ
 
-Thai Tax Master ใส่ใจความเป็นส่วนตัวของผู้ใช้:
+- ไม่มีคุกกี้ ไม่มีสคริปต์ติดตาม ไม่มีโฆษณา ไม่โหลดไฟล์จากเว็บอื่น
+- ไม่ใช้ตรา/โลโก้กรมสรรพากร และไม่ทำหน้าที่ดูเหมือนระบบยื่นภาษีจริง
+- ตัวเลขภาษี/เพดานลดหย่อนบนเว็บต้องตรงกับแอปรุ่นล่าสุด
 
-- ✅ **ข้อมูลภาษีเก็บบนเครื่องเท่านั้น** — ไม่ส่งขึ้น cloud
-- ✅ **ไม่ต้องสมัครสมาชิก** — เปิดใช้ได้ทันที
-- ✅ **Analytics เป็น opt-in** — ผู้ใช้เลือกได้ผ่าน Consent screen
-- ✅ **โฆษณา (เฉพาะ Free)** — ผ่าน Google AdMob, อัปเกรด Pro เพื่อปิด
+## สร้างภาพหน้าจอใหม่ (ใน repo ของแอป)
 
----
+```
+WEB_OUT=<โฟลเดอร์> flutter test tool/render_play_store_test.dart --plain-name "เว็บ:"
+```
 
-## ⚖️ ข้อกฎหมาย
+ได้ PNG 780×1688 (สว่าง/มืด) → แปลงเป็น WebP กว้าง 600 แล้ววางใน `assets/img/screens/`
 
-- 🇹🇭 สอดคล้องกับ **พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)**
-- 🌐 สอดคล้องกับ **Google Play Developer Policy**
-- 📜 สอดคล้องกับ **AdMob Publisher Policies**
+## ติดต่อ
 
-> ⚠️ ผลการคำนวณเป็นเพียงประมาณการเบื้องต้น โปรดตรวจสอบกับกรมสรรพากรหรือนักบัญชีก่อนยื่นจริง
-
----
-
-## 📧 ติดต่อ
-
-**Email:** thaitaxmaster.app@gmail.com
-
-หากมีคำถามเกี่ยวกับแอป นโยบายความเป็นส่วนตัว หรือต้องการใช้สิทธิตาม PDPA ติดต่อผ่านอีเมลข้างต้น
-
----
-
-<p align="center">
-  Made with ❤️ in Thailand 🇹🇭
-</p>
+thaitaxmaster.app@gmail.com
