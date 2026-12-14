@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thai Tax Master — คำนวณภาษี เตรียมยื่นแบบ ภ.ง.ด.90/91 ครบในแอปเดียว</title>
-  <meta name="description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาสำหรับมนุษย์เงินเดือนและฟรีแลนซ์ กรอกตามลำดับแบบ ภ.ง.ด.90/91 เห็นภาษีทันทีขณะกรอก มีแบบฉบับจำลองไว้กรอกตามใน e-Filing พร้อมเพดานลดหย่อนปีภาษี 2569">
+  <title>Thai Tax Master — คำนวณภาษี เตรียมยื่นแบบ ภ.ง.ด.90/91/94 ครบในแอปเดียว</title>
+  <meta name="description" content="แอปคำนวณภาษีเงินได้บุคคลธรรมดาสำหรับมนุษย์เงินเดือน ฟรีแลนซ์ และคนค้าขาย กรอกตามลำดับแบบ ภ.ง.ด.90/91/94 เห็นภาษีทันทีขณะกรอก มีแบบฉบับจำลองไว้กรอกตามใน e-Filing พร้อมคู่มือภาษีมือใหม่และเพดานลดหย่อนปีภาษี 2569">
   <meta name="theme-color" content="#1e40af">
   <link rel="canonical" href="https://thaitaxmaster.github.io/">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Thai Tax Master">
   <meta property="og:locale" content="th_TH">
-  <meta property="og:title" content="Thai Tax Master — คำนวณภาษี เตรียมยื่นแบบ ภ.ง.ด.90/91 ครบในแอปเดียว">
-  <meta property="og:description" content="กรอกตามลำดับแบบจริง เห็นภาษีทันทีขณะกรอก มีแบบฉบับจำลองไว้กรอกตามใน e-Filing พร้อมวิธียื่น ชำระ ผ่อน และขอคืนภาษี">
+  <meta property="og:title" content="Thai Tax Master — คำนวณภาษี เตรียมยื่นแบบ ภ.ง.ด.90/91/94 ครบในแอปเดียว">
+  <meta property="og:description" content="กรอกตามลำดับแบบจริง เห็นภาษีทันทีขณะกรอก มีแบบฉบับจำลองไว้กรอกตามใน e-Filing พร้อมวิธียื่น ชำระ ผ่อน ขอคืนภาษี และคู่มือภาษีมือใหม่สำหรับคนยื่นครั้งแรก">
   <meta property="og:url" content="https://thaitaxmaster.github.io/">
   <meta property="og:image" content="https://thaitaxmaster.github.io/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,7 +37,8 @@
     "inLanguage": "th",
     "url": "https://thaitaxmaster.github.io/",
     "image": "https://thaitaxmaster.github.io/assets/img/icon-512.png",
-    "description": "แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย กรอกตามลำดับแบบ ภ.ง.ด.90/91 พร้อมแบบฉบับจำลองและวิธียื่นจริง",
+    "description": "แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย กรอกตามลำดับแบบ ภ.ง.ด.90/91/94 พร้อมแบบฉบับจำลอง วิธียื่นจริง และคู่มือภาษีมือใหม่",
+    "softwareVersion": "1.9.0",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" }
   }
   </script>
@@ -64,6 +65,9 @@
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M5.5 3.8v16.4a1 1 0 0 0 1.5.86l13.6-8.2a1 1 0 0 0 0-1.72L7 2.94a1 1 0 0 0-1.5.86z"/></symbol>
     <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.8-1.8-2.4 1.8-1.8-1.8-1.8 1.8-2.4-1.8L5 21.5z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12.5a2.6 2.6 0 0 0-2.6-2.6H2.5z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12.5a2.6 2.6 0 0 1 2.6-2.6h6.9z"/></symbol>
+    <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19z" fill="currentColor" stroke="none" opacity=".35"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20.5h8.5"/><path d="M16.2 3.6a2.1 2.1 0 0 1 3 3L7.5 18.3l-4 1 1-4z"/></symbol>
     <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v11M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.2 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></symbol>
   </svg>
 
@@ -78,6 +82,7 @@
       <nav class="nav" aria-label="เมนูหลัก">
         <a href="#how">วิธีใช้งาน</a>
         <a href="#features">ฟีเจอร์</a>
+        <a href="guide.html">คู่มือมือใหม่</a>
         <a href="#pricing">ราคา</a>
         <a href="#faq">คำถามพบบ่อย</a>
         <a href="privacy-policy.html">ความเป็นส่วนตัว</a>
@@ -93,13 +98,14 @@
         <div class="hero-copy">
           <span class="badge"><span class="dot" aria-hidden="true"></span>พร้อมสำหรับปีภาษี 2569</span>
           <h1 id="hero-title">คำนวณภาษี <span class="nw">เตรียมยื่นแบบ</span><br><span class="gold">ครบจบในแอปเดียว</span></h1>
-          <p class="hero-lead">กรอกตามลำดับแบบ ภ.ง.ด.90/91 จริง เห็นภาษีทันทีขณะพิมพ์ ได้แบบฉบับจำลองไว้กรอกตามใน <span class="nw">e-Filing</span> พร้อมวิธียื่น ชำระ ผ่อน และขอคืนภาษี — สำหรับมนุษย์เงินเดือนและฟรีแลนซ์</p>
+          <p class="hero-lead">กรอกตามลำดับแบบ <span class="nw">ภ.ง.ด.90/91/94</span> จริง เห็นภาษีทันทีขณะพิมพ์ ได้แบบฉบับจำลองไว้กรอกตามใน <span class="nw">e-Filing</span> พร้อมวิธียื่น ชำระ ผ่อน และขอคืนภาษี — สำหรับมนุษย์เงินเดือน ฟรีแลนซ์ และคนค้าขาย</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#download">
               <svg class="ico"><use href="#i-play"/></svg>ร่วมทดสอบแอป (Android)
             </a>
             <a class="btn btn-ghost" href="#how">ดูวิธีใช้งาน<svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
+          <p class="hero-guide"><svg class="ico ico-sm"><use href="#i-book"/></svg><span>ยื่นภาษีครั้งแรก? <a href="guide.html">อ่านคู่มือภาษีมือใหม่ 10 บท</a> — ไม่ต้องรู้เรื่องภาษีมาก่อน</span></p>
           <ul class="hero-points">
             <li><svg class="ico"><use href="#i-check"/></svg>ใช้ฟรี</li>
             <li><svg class="ico"><use href="#i-check"/></svg>ไม่ต้องสมัครสมาชิก</li>
@@ -124,7 +130,7 @@
           </div>
           <div class="float-chip chip-form" aria-hidden="true">
             <span class="chip-ico"><svg class="ico"><use href="#i-receipt"/></svg></span>
-            <span><small>แบบจำลองตามเลขบรรทัด</small>ภ.ง.ด.90 / 91</span>
+            <span><small>แบบจำลองตามเลขบรรทัด</small>ภ.ง.ด.90 / 91 / 94</span>
           </div>
         </div>
       </div>
@@ -162,7 +168,7 @@
                 <span class="step-no" aria-hidden="true">1</span>
                 <div>
                   <h3>ผู้ยื่นแบบ</h3>
-                  <p>เลือกปีภาษี สถานภาพโสดหรือสมรส และสิทธิยกเว้นเงินได้ 190,000 บาท สำหรับผู้มีอายุ 65 ปีขึ้นไปหรือคนพิการ</p>
+                  <p>เลือกปีภาษี ยื่นปกติหรือยื่นเพิ่มเติม สถานภาพโสดหรือสมรส และสิทธิยกเว้นเงินได้ 190,000 บาท สำหรับผู้มีอายุ 65 ปีขึ้นไปหรือคนพิการ</p>
                 </div>
               </li>
               <li class="step">
@@ -188,6 +194,7 @@
               </li>
             </ol>
             <p class="live-note"><svg class="ico"><use href="#i-zap"/></svg><span>ย้อนกลับไปแก้ขั้นก่อนหน้าได้โดยข้อมูลไม่หาย และแถบภาษีด้านล่างบอกยอดภาษีทั้งปีกับอัตราภาษีจริงตลอดเวลา</span></p>
+            <p class="live-note"><svg class="ico"><use href="#i-book"/></svg><span>ไม่แน่ใจว่าเงินได้ของคุณเป็นประเภทไหน หรือ 50 ทวิ คืออะไร? <a href="guide.html">คู่มือภาษีมือใหม่</a> อธิบายทีละเรื่องพร้อมตัวอย่างตัวเลข และวิธีใช้แอปทีละขั้น</span></p>
           </div>
         </div>
       </div>
@@ -197,11 +204,12 @@
     <section class="section section-alt" id="form" aria-labelledby="form-title">
       <div class="container split">
         <div class="split-copy">
-          <span class="eyebrow">ใหม่ในรุ่น 1.7</span>
-          <h2 id="form-title">แบบ ภ.ง.ด.90/91 <span class="nw">ฉบับจำลอง</span> <span class="nw">ตามเลขบรรทัดจริง</span></h2>
-          <p>แอปเลือกแบบที่ต้องใช้ให้ (มีแต่เงินเดือน = ภ.ง.ด.91) แล้ววางตัวเลขตามข้อและบรรทัดของแบบ ช่องบาท | สตางค์ เหมือนกระดาษจริง เปิดคู่กับ <span class="nw">e-Filing</span> แล้วกรอกตามทีละบรรทัดได้เลย</p>
+          <span class="eyebrow">แบบฉบับจำลอง</span>
+          <h2 id="form-title">แบบ <span class="nw">ภ.ง.ด.90/91/94</span> <span class="nw">ฉบับจำลอง</span> <span class="nw">ตามเลขบรรทัดจริง</span></h2>
+          <p>แอปเลือกแบบที่ต้องใช้ให้ (มีแต่เงินเดือน = ภ.ง.ด.91, มีเงินได้อื่นด้วย = ภ.ง.ด.90 ฉบับเดียว) แล้ววางตัวเลขตามข้อและบรรทัดของแบบ ช่องบาท | สตางค์ เหมือนกระดาษจริง เปิดคู่กับ <span class="nw">e-Filing</span> แล้วกรอกตามทีละบรรทัดได้เลย</p>
           <ul class="checklist">
             <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>เรียงหมวดเงินได้ตามแบบ และหักเงินได้ที่ได้รับยกเว้นก่อนค่าใช้จ่ายตามวิธีกรอกของกรมสรรพากร</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ยื่นเพิ่มเติมได้เมื่อต้องแก้แบบที่ยื่นไปแล้ว — แอปคำนวณใหม่ทั้งหมดแล้วหักภาษีตามแบบฉบับก่อนในบรรทัดที่ถูกต้อง</span></li>
             <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ซ่อนบรรทัดที่ไม่มีรายการให้อ่านง่าย แตะครั้งเดียวก็ดูครบทุกบรรทัด</span></li>
             <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ส่งออก PDF พร้อมหน้าแบบจำลองท้ายรายงาน เก็บไว้หรือส่งให้นักบัญชีได้</span></li>
           </ul>
@@ -233,6 +241,52 @@
         <div class="split-visual">
           <div class="phone">
             <img src="assets/img/screens/filing.webp" width="600" height="1298" loading="lazy" decoding="async" alt="แท็บยื่นจริงและชำระ บอกว่าต้องยื่นแบบ ภ.ง.ด.90 กำหนดเปิดยื่น และขั้นตอนยื่นแบบออนไลน์">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ภ.ง.ด.94 ภาษีครึ่งปี ===== -->
+    <section class="section section-alt" id="pnd94" aria-labelledby="pnd94-title">
+      <div class="container split">
+        <div class="split-copy">
+          <span class="eyebrow">ภาษีครึ่งปี</span>
+          <h2 id="pnd94-title"><span class="nw">ภ.ง.ด.94</span> สำหรับค่าเช่า <span class="nw">ฟรีแลนซ์</span> <span class="nw">รับเหมา และค้าขาย</span></h2>
+          <p>มีเงินได้ 40(5)–40(8) ช่วง ม.ค.–มิ.ย. เกิน 60,000 บาท (มีคู่สมรส 120,000 บาท) ต้องยื่นภาษีครึ่งปีภายใน 30 ก.ย. ด้วย — แอปคำนวณ จัดแบบจำลองตามบรรทัด และบอกวิธียื่นให้ครบ เหมือนแบบสิ้นปี</p>
+          <ul class="checklist">
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ลดหย่อนส่วนตัวและครอบครัวครึ่งหนึ่ง ประกันชีวิตและดอกเบี้ยบ้านคิดตามวิธีกรอกของแบบครึ่งปีให้เอง</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ภาษีตั้งแต่ 3,000 บาท ผ่อนได้ 3 งวด: 30 ก.ย. / 31 ต.ค. / 30 พ.ย.</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>บันทึกแบบไว้ แล้วแอปเติม “ภาษีที่ชำระตาม ภ.ง.ด.94” ในแบบ ภ.ง.ด.90 ตอนสิ้นปีให้อัตโนมัติ</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ช่วง ก.ค.–ก.ย. หน้าภาพรวมนับถอยหลังถึงวันยื่นให้ ไม่พลาดกำหนด</span></li>
+          </ul>
+          <p class="note-pill"><svg class="ico ico-sm"><use href="#i-info"/></svg>ไม่รวมเงินเดือน — เงินเดือนยื่นรวมในแบบ ภ.ง.ด.90 ตอนสิ้นปี</p>
+        </div>
+        <div class="split-visual">
+          <div class="phone">
+            <img src="assets/img/screens/pnd94.webp" width="600" height="1298" loading="lazy" decoding="async" alt="แบบ ภ.ง.ด.94 ปีภาษี 2569 ฉบับจำลอง เงินได้ 40(8) ค้าขาย 600,000 บาท หักค่าใช้จ่ายร้อยละ 60 คงเหลือ 240,000 บาท">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== คู่มือภาษีมือใหม่ ===== -->
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="container split reverse">
+        <div class="split-copy">
+          <span class="eyebrow">ยื่นภาษีครั้งแรก?</span>
+          <h2 id="guide-title"><span class="nw">คู่มือภาษีมือใหม่</span> <span class="nw">10 บทสั้นๆ</span> <span class="nw">ในแอป</span></h2>
+          <p>ไม่ต้องรู้เรื่องภาษีมาก่อน — เล่าตั้งแต่ภาษีเงินได้คืออะไร ใครต้องยื่น คิดภาษีอย่างไร จนถึงกดยื่นจริงและรับเงินคืน พร้อมตัวอย่างตัวเลขที่คำนวณจากกฎของปีภาษีนั้นจริง</p>
+          <ul class="checklist">
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>เช็กเร็ว: ใส่รายได้ทั้งปีคร่าวๆ รู้ทันทีว่าต้องยื่นไหม ใช้แบบไหน และต้องยื่น ภ.ง.ด.94 ด้วยหรือเปล่า</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>ปีภาษี เกณฑ์ยื่น เงินได้ 8 ประเภท ภาษีขั้นบันได ลดหย่อน 50 ทวิ เอกสาร e-Filing การชำระ และวิธีสังเกตมิจฉาชีพ</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>คำศัพท์ภาษี 15 คำ อธิบายแบบภาษาง่ายๆ</span></li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><span>เปิดได้จากหน้าแรกของแอป แท็บเครื่องมือ และหน้าตั้งค่า — แอปจำว่าอ่านถึงบทไหนแล้ว</span></li>
+          </ul>
+          <p class="split-cta"><a class="btn btn-primary" href="guide.html"><svg class="ico"><use href="#i-book"/></svg>อ่านคู่มือบนเว็บ</a></p>
+        </div>
+        <div class="split-visual">
+          <div class="phone">
+            <img src="assets/img/screens/guide.webp" width="600" height="1298" loading="lazy" decoding="async" alt="คู่มือภาษีมือใหม่ในแอป ส่วนเช็กเร็วว่าต้องยื่นภาษีไหม เงินเดือน 360,000 บาท และเงินได้อื่น 100,000 บาท ผลคือต้องยื่นแบบ ภ.ง.ด.90">
           </div>
         </div>
       </div>
@@ -270,7 +324,7 @@
           <article class="feature">
             <span class="feature-ico fi-teal"><svg class="ico"><use href="#i-grid"/></svg></span>
             <h3>แท็บเครื่องมือ</h3>
-            <p>คำนวณเร็วจากเงินเดือนในไม่กี่วินาที เช็กลิสต์เอกสารที่ต้องเตรียม และตารางภาษีขั้นบันได</p>
+            <p>คำนวณเร็วจากเงินเดือน ภ.ง.ด.94 ภาษีครึ่งปี คู่มือภาษีมือใหม่ เช็กลิสต์เอกสาร และตารางภาษีขั้นบันได</p>
           </article>
           <article class="feature">
             <span class="feature-ico fi-blue"><svg class="ico"><use href="#i-history"/></svg></span>
@@ -302,6 +356,8 @@
           <ul class="chips">
             <li>ประกันสังคมสูงสุด 10,500 บาท</li>
             <li>ติดตั้งโซลาร์เซลล์</li>
+            <li>ค่าจ้างสร้างบ้านใหม่</li>
+            <li>อุปกรณ์ประหยัดไฟ 5 ดาว</li>
             <li>ซื้องานศิลปะ</li>
             <li>ซ่อมบ้าน/รถจากภัยพิบัติ</li>
             <li>Thai ESG และ Thai ESGX</li>
@@ -370,7 +426,8 @@
             <p class="price-note">ใช้ได้ตลอด</p>
             <ul>
               <li><svg class="ico"><use href="#i-check"/></svg><span>คำนวณภาษีครบทุกประเภทเงินได้</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>แบบ ภ.ง.ด.90/91 ฉบับจำลอง และ<span class="nw">วิธียื่นจริง</span></span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>แบบ ภ.ง.ด.90/91/94 ฉบับจำลอง และ<span class="nw">วิธียื่นจริง</span></span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>คู่มือภาษีมือใหม่ 10 บท</span></li>
               <li><svg class="ico"><use href="#i-check"/></svg><span>แผนประหยัดภาษีและคำแนะนำตามอาชีพ</span></li>
               <li><svg class="ico"><use href="#i-check"/></svg><span>เครื่องมือ ประวัติ และเปรียบเทียบ</span></li>
               <li><svg class="ico"><use href="#i-check"/></svg><span>ส่งออกประวัติเป็น CSV</span></li>
@@ -436,11 +493,23 @@
         <div class="faq">
           <details>
             <summary>แอปนี้ยื่นภาษีแทนให้ได้ไหม?</summary>
-            <div class="answer"><p>ไม่ได้ และไม่ได้เชื่อมต่อกับระบบของกรมสรรพากร แอปช่วยคำนวณและจัดเตรียมตัวเลขตามแบบ ภ.ง.ด.90/91 ฉบับจำลอง จากนั้นคุณยื่นจริงเองที่ <a href="https://efiling.rd.go.th" target="_blank" rel="noopener">efiling.rd.go.th</a> หรือแอป RD Smart Tax ด้วยบัญชีของคุณ</p></div>
+            <div class="answer"><p>ไม่ได้ และไม่ได้เชื่อมต่อกับระบบของกรมสรรพากร แอปช่วยคำนวณและจัดเตรียมตัวเลขตามแบบ ภ.ง.ด.90/91/94 ฉบับจำลอง จากนั้นคุณยื่นจริงเองที่ <a href="https://efiling.rd.go.th" target="_blank" rel="noopener">efiling.rd.go.th</a> หรือแอป RD Smart Tax ด้วยบัญชีของคุณ</p></div>
+          </details>
+          <details>
+            <summary>ยื่นภาษีครั้งแรก ต้องเริ่มอย่างไร?</summary>
+            <div class="answer"><p>เริ่มจาก<a href="guide.html">คู่มือภาษีมือใหม่</a> (มีทั้งบนเว็บนี้และในแอป) แล้วทำตามนี้: 1) เช็กว่าเงินได้ทั้งปีถึงเกณฑ์ต้องยื่นไหม 2) ขอหนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) จากนายจ้างหรือผู้จ่ายเงิน และรวบรวมหลักฐานค่าลดหย่อน 3) กรอกในแอปตาม 4 ขั้น ดูภาษีและแบบฉบับจำลอง 4) สมัครสมาชิกและยื่นแบบที่ <a href="https://efiling.rd.go.th" target="_blank" rel="noopener">efiling.rd.go.th</a> โดยกรอกตามแบบจำลองทีละบรรทัด</p></div>
           </details>
           <details>
             <summary>ต้องใช้แบบ ภ.ง.ด.90 หรือ ภ.ง.ด.91?</summary>
-            <div class="answer"><p>ปีภาษีหนึ่งยื่นแบบเดียว ถ้ามีเฉพาะเงินเดือนหรือค่าจ้างจากการจ้างแรงงาน (เงินได้ 40(1)) ใช้ ภ.ง.ด.91 ถ้ามีเงินได้ประเภทอื่นด้วย เช่น ค่าจ้างฟรีแลนซ์ ค่าเช่า หรือรายได้จากธุรกิจ ใช้ ภ.ง.ด.90 ฉบับเดียว โดยกรอกเงินเดือนรวมไว้ในแบบด้วย ไม่ต้องยื่น ภ.ง.ด.91 แยก — แอปเลือกแบบให้อัตโนมัติจากเงินได้ที่คุณกรอก</p><p>ถ้ามีเงินได้ 40(5)–40(8) ในครึ่งปีแรก อาจต้องยื่น ภ.ง.ด.94 (ครึ่งปี) ด้วย ภาษีที่ชำระไปแล้วนำมาหักในแบบสิ้นปีได้ แอปมีช่องให้กรอก</p></div>
+            <div class="answer"><p>ปีภาษีหนึ่งยื่นแบบเดียว ถ้ามีเฉพาะเงินเดือนหรือค่าจ้างจากการจ้างแรงงาน (เงินได้ 40(1)) ใช้ ภ.ง.ด.91 ถ้ามีเงินได้ประเภทอื่นด้วย เช่น ค่าจ้างฟรีแลนซ์ ค่าเช่า หรือรายได้จากธุรกิจ ใช้ ภ.ง.ด.90 ฉบับเดียว โดยกรอกเงินเดือนรวมไว้ในแบบด้วย ไม่ต้องยื่น ภ.ง.ด.91 แยก — แอปเลือกแบบให้อัตโนมัติจากเงินได้ที่คุณกรอก</p><p>ภ.ง.ด.94 เป็นแบบครึ่งปีที่ยื่นเพิ่มระหว่างปี ไม่ได้ใช้แทนแบบสิ้นปี (ดูคำถามถัดไป)</p></div>
+          </details>
+          <details>
+            <summary>ภ.ง.ด.94 คืออะไร ใครต้องยื่น?</summary>
+            <div class="answer"><p>ภ.ง.ด.94 คือแบบภาษีครึ่งปีสำหรับเงินได้ 40(5)–40(8) เช่น ค่าเช่า วิชาชีพอิสระ รับเหมา และค้าขาย ถ้าเงินได้กลุ่มนี้ที่ได้รับช่วง ม.ค.–มิ.ย. เกิน 60,000 บาท (มีคู่สมรส 120,000 บาท) ต้องยื่นระหว่าง 1 ก.ค. – 30 ก.ย. ของปีนั้น ไม่ต้องรวมเงินเดือน และลดหย่อนส่วนตัวกับครอบครัวได้ครึ่งหนึ่ง</p><p>ภาษีที่ชำระตาม ภ.ง.ด.94 นำไปหักในแบบ ภ.ง.ด.90 ตอนสิ้นปี — ในแอปเปิดได้ที่แท็บเครื่องมือ → “ภ.ง.ด.94 ภาษีครึ่งปี” บันทึกแล้วแอปเติมยอดนี้ในแบบสิ้นปีให้เอง</p></div>
+          </details>
+          <details>
+            <summary>ยื่นไปแล้ว แต่กรอกผิดหรือลืมเงินได้ ทำอย่างไร?</summary>
+            <div class="answer"><p>ยื่น “แบบเพิ่มเติม” ในปีภาษีเดียวกันได้ โดยคำนวณภาษีใหม่ทั้งหมดจากข้อมูลที่ถูกต้อง แล้วหักภาษีที่ชำระตามแบบฉบับก่อน ถ้ายื่นหลังกำหนดและมีภาษีต้องชำระเพิ่ม เสียเงินเพิ่ม 1.5% ต่อเดือนของภาษีส่วนนั้น</p><p>ในแอปเลือก “ยื่นเพิ่มเติม” ที่ขั้นผู้ยื่นแบบ แล้วกรอกภาษีที่ชำระตามแบบฉบับก่อน แอปหักให้ตามบรรทัดของแบบจริง (ภ.ง.ด.90 ข้อ 11 บรรทัด 22, ภ.ง.ด.91 บรรทัด 19, ภ.ง.ด.94 บรรทัด 16)</p></div>
           </details>
           <details>
             <summary>ใครต้องยื่นแบบ และยื่นได้ถึงเมื่อไร?</summary>
@@ -453,7 +522,7 @@
             <summary>ผลคำนวณเชื่อถือได้แค่ไหน?</summary>
             <div class="answer">
               <p>แอปคำนวณตามประมวลรัษฎากรและคู่มือการกรอกแบบของกรมสรรพากร และมีชุดทดสอบอัตโนมัติตรวจกฎภาษีทุกครั้งที่ออกรุ่นใหม่ แต่ผลลัพธ์เป็นการประมาณการเพื่อช่วยวางแผน โปรดตรวจกับเอกสารจริงก่อนยื่น หรือปรึกษาผู้เชี่ยวชาญด้านภาษีในกรณีซับซ้อน</p>
-              <p>ตอนนี้ยังไม่รองรับกรณียื่นแบบรวมกับคู่สมรส</p>
+              <p>ตอนนี้ยังไม่รองรับ: ยื่นแบบรวมกับคู่สมรสที่มีเงินได้, เงินได้จากต่างประเทศ, ขายอสังหาริมทรัพย์ที่เลือกแยกคำนวณภาษี และแบบ ภ.ง.ด.95 (สำหรับชาวต่างชาติผู้ถือวีซ่าผู้พำนักระยะยาว LTR) — กรณีเหล่านี้ปรึกษาสำนักงานสรรพากรพื้นที่ หรือโทร 1161</p>
             </div>
           </details>
           <details>
@@ -482,13 +551,14 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="./"><img src="assets/img/icon-96.png" width="40" height="40" alt=""><span>Thai Tax Master</span></a>
-          <p class="footer-about">แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย สำหรับมนุษย์เงินเดือนและฟรีแลนซ์ — เรียบง่าย ครบ และปลอดภัย</p>
+          <p class="footer-about">แอปคำนวณภาษีเงินได้บุคคลธรรมดาไทย สำหรับมนุษย์เงินเดือน ฟรีแลนซ์ และคนค้าขาย — เรียบง่าย ครบ และปลอดภัย</p>
         </div>
         <div>
           <h2>เนื้อหา</h2>
           <ul>
             <li><a href="#how">วิธีใช้งาน</a></li>
             <li><a href="#features">ฟีเจอร์</a></li>
+            <li><a href="guide.html">คู่มือภาษีมือใหม่</a></li>
             <li><a href="#pricing">ราคา</a></li>
             <li><a href="#faq">คำถามพบบ่อย</a></li>
           </ul>

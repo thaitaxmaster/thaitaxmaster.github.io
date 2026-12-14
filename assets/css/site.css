@@ -1,4 +1,4 @@
-/* Thai Tax Master — สไตล์ของเว็บไซต์ (หน้าแรก, นโยบายความเป็นส่วนตัว, 404)
+/* Thai Tax Master — สไตล์ของเว็บไซต์ (หน้าแรก, คู่มือภาษีมือใหม่, นโยบายความเป็นส่วนตัว, 404)
    สีและฟอนต์ตามแอป: น้ำเงินคราม #1E40AF → ฟ้า #2E86F6 + ทอง #F5B321, ฟอนต์ Noto Sans Thai (ฝังในเว็บ ไม่โหลดจาก Google) */
 
 @font-face { font-family: "Noto Sans Thai"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/NotoSansThai-Regular.woff") format("woff"); }
@@ -115,7 +115,8 @@ p { margin: 0; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; padding: 8px 12px; border-radius: 10px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); background: var(--primary-soft); }
 .header-cta { min-height: 44px; padding: 8px 18px; font-size: 15px; border-radius: 12px; }
-@media (max-width: 900px) { .nav { display: none; } .header-cta { margin-left: auto; } }
+/* เมนู 6 รายการ + ปุ่ม กว้างราว 1,040px — ซ่อนเมนูก่อนล้น */
+@media (max-width: 1100px) { .nav { display: none; } .header-cta { margin-left: auto; } }
 .brand span, .header-cta { white-space: nowrap; }
 @media (max-width: 440px) {
   .site-header .container { gap: 12px; padding: 0 16px; }
@@ -145,6 +146,9 @@ p { margin: 0; }
 .hero-points li { display: inline-flex; align-items: center; gap: 8px; }
 .hero-points .ico { width: 18px; height: 18px; color: var(--gold-light); }
 .hero-platform { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+.hero-guide { display: inline-flex; align-items: flex-start; gap: 10px; margin: -6px 0 22px; font-size: 15.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); }
+.hero-guide .ico { color: var(--gold-light); margin-top: 3px; }
+.hero-guide a { color: #fff; font-weight: 700; }
 
 .hero-visual { position: relative; min-height: 600px; }
 .phone {
@@ -244,6 +248,7 @@ section[id] { scroll-margin-top: 80px; }
 .checklist .tick .ico { width: 17px; height: 17px; stroke-width: 2.6; }
 .note-pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 10px 16px; border-radius: 14px; font-size: 15px; font-weight: 600; background: rgba(245, 179, 33, 0.14); color: var(--text); box-shadow: inset 0 0 0 1px rgba(245, 179, 33, 0.45); }
 .note-pill .ico { color: var(--gold-deep); }
+.split-copy > .split-cta { margin-top: 28px; }
 @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); gap: 44px; } .split.reverse .split-visual { order: 2; } .split .split-visual { order: 2; } }
 
 /* ===== การ์ดฟีเจอร์ ===== */
@@ -410,6 +415,62 @@ section[id] { scroll-margin-top: 80px; }
   .contact-card { padding: 22px 18px; }
 }
 @media (max-width: 420px) { .contact-card .btn { padding: 12px 16px; } .contact-card .btn .ico { display: none; } }
+
+/* ===== หน้าคู่มือภาษีมือใหม่ (ใช้โครงเดียวกับหน้านโยบาย) ===== */
+.guide .quick-check { padding-top: 0; }
+.quick-check .policy-summary { margin-top: 16px; }
+.guide .chapter-meta { margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.table-wrap { margin-top: 14px; overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.6; }
+.guide-table th, .guide-table td { padding: 11px 16px; text-align: left; vertical-align: top; }
+.guide-table thead th { background: var(--surface-tint); font-size: 14.5px; font-weight: 800; }
+.guide-table tbody tr + tr > * { border-top: 1px solid var(--border); }
+.guide-table tbody th { font-weight: 700; }
+.guide-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.guide-table thead .num { white-space: normal; }
+.calc-table td:last-child { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc-table tr.sub td { color: var(--muted); font-size: 14.5px; }
+.calc-table tr.sub td:last-child { font-weight: 600; }
+.calc-table tr.total > * { background: var(--primary-soft); font-weight: 800; }
+.calc-table tr.total td:last-child { color: var(--primary); }
+.calc-table tr.good td:last-child { color: var(--green); }
+.policy ul.income-list { list-style: none; padding-left: 0; margin-top: 14px; gap: 10px; }
+.income-list li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); }
+.income-list .code { display: grid; place-items: center; height: 34px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 14.5px; }
+.income-list strong { display: block; font-size: 16.5px; line-height: 1.5; }
+.income-list .ex { display: block; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.income-list .exp { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.6; }
+.policy ol.guide-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: gstep; }
+.guide-steps li { counter-increment: gstep; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+.guide-steps li::before { content: counter(gstep); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #1e40af, #2e86f6); color: #fff; font-weight: 800; font-size: 16px; line-height: 1; }
+.guide-steps li > span { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.guide-steps strong { display: block; font-size: 16.5px; color: var(--text); }
+.rights-danger .ico { color: #e11d48; }
+.rights-muted .ico { color: var(--muted); }
+.glossary { margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.glossary div { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); }
+.glossary dt { font-weight: 800; font-size: 16.5px; color: var(--primary); }
+.glossary dd { margin: 4px 0 0; font-size: 15.5px; line-height: 1.6; }
+.guide-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.guide-shots figure { margin: 0; text-align: center; }
+.guide-shots .phone { width: 100%; padding: 5px; border-radius: 24px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 30px rgba(5, 11, 36, 0.22); }
+.guide-shots .phone img { border-radius: 19px; }
+.guide-shots figcaption { margin-top: 10px; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--muted); }
+.contact-card.guide-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.guide-cta p { flex: 1 1 320px; }
+.guide-cta p strong { color: #fff; font-size: 18px; }
+.contact-card.guide-cta .btn { margin-top: 0; }
+.policy .policy-foot p { margin-top: 8px; font-size: 15px; }
+.policy .policy-foot p:first-child { margin-top: 0; }
+@media (max-width: 700px) { .guide-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .guide-table { font-size: 14.5px; }
+  .guide-table th, .guide-table td { padding: 9px 10px; }
+  .glossary { grid-template-columns: minmax(0, 1fr); }
+  .income-list li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px; }
+  .income-list .code { justify-self: start; padding: 0 12px; }
+  .contact-card.guide-cta .btn { width: 100%; }
+}
 
 /* ===== 404 ===== */
 .notfound { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 64px 24px; }
