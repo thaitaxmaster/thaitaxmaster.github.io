@@ -19,7 +19,7 @@
 | `404.html` | หน้าไม่พบ (ใช้ path จาก root เพราะ GitHub Pages ใช้กับทุก path) |
 | `assets/css/site.css` | สไตล์ทั้งหมด (สีตามแอป, โหมดมืดตาม `prefers-color-scheme`, มือถือถึง 320px) |
 | `assets/fonts/` | Noto Sans Thai 400–800 (WOFF) ฝังในเว็บ ไม่โหลดจาก Google Fonts — สัญญาอนุญาต SIL OFL (`OFL.txt`) |
-| `assets/img/` | ไอคอนแอป, favicon, ภาพแชร์ลิงก์ `og-image.png` (1200×630) |
+| `assets/img/` | ไอคอนแอป (โลโก้ T + เครื่องหมายถูก), favicon, `mark.png` (สัญลักษณ์พื้นโปร่งใสบนการ์ดร่วมทดสอบ), ภาพแชร์ลิงก์ `og-image.png` (1200×630) |
 | `assets/img/screens/` | ภาพหน้าจอแอปจริง (WebP 600×1298) |
 | `robots.txt`, `sitemap.xml` | สำหรับเครื่องมือค้นหา |
 
@@ -47,6 +47,21 @@ WEB_OUT=<โฟลเดอร์> flutter test tool/render_play_store_test.dart
 | `form.webp` / `filing.webp` | เว็บ: แบบ ภ.ง.ด.90 / ยื่นจริง & ชำระ |
 | `guide.webp` / `guide-calc.webp` | เว็บ: คู่มือภาษีมือใหม่ (เช็กเร็ว) / คู่มือ บทที่ 4 |
 | `pnd94.webp` | เว็บ: ภ.ง.ด.94 ภาษีครึ่งปี (แบบจำลอง) |
+
+## สร้างไอคอน/ภาพแชร์ลิงก์ใหม่ (ใน repo ของแอป)
+
+ไอคอนทุกขนาดวาดจากโค้ดโลโก้เดียวกับในแอป (`lib/widgets/app_logo.dart`):
+
+```
+SITE_OUT=<โฟลเดอร์> flutter test tool/render_logo_test.dart --plain-name "website icons"
+```
+
+- คัดลอก `favicon-48.png`, `icon-96/192/512.png`, `mark.png` ไป `assets/img/`
+- `apple-touch-icon.png` แปลงเป็น RGB (ไม่มีความโปร่งใส) ก่อนวาง
+- `favicon.ico` = รวม `favicon-16/32/48.png` (Pillow: `save(..., sizes=[(16,16),(32,32),(48,48)], append_images=[...])`)
+
+ภาพแชร์ลิงก์ `og-image.png` ทำจาก `tool/og_image.html` (ใช้ไอคอน/ภาพหน้าจอจาก repo นี้) ถ่ายด้วย Chrome แบบ headless
+ขนาด 1200×630 แล้วบันทึกเป็น PNG RGB — สร้างภาพหน้าจอใหม่ก่อนถ้าหน้าตาแอปเปลี่ยน
 
 ## ติดต่อ
 
