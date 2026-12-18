@@ -19,7 +19,7 @@
 | `404.html` | หน้าไม่พบ (ใช้ path จาก root เพราะ GitHub Pages ใช้กับทุก path) |
 | `assets/css/site.css` | สไตล์ทั้งหมด (สีตามแอป, โหมดมืดตาม `prefers-color-scheme`, มือถือถึง 320px) |
 | `assets/fonts/` | Noto Sans Thai 400–800 (WOFF) ฝังในเว็บ ไม่โหลดจาก Google Fonts — สัญญาอนุญาต SIL OFL (`OFL.txt`) |
-| `assets/img/` | ไอคอนแอป (โลโก้ T + เครื่องหมายถูก), favicon, `mark.png` (สัญลักษณ์พื้นโปร่งใสบนการ์ดร่วมทดสอบ), ภาพแชร์ลิงก์ `og-image.png` (1200×630) |
+| `assets/img/` | ไอคอนแอป (โลโก้ T + เครื่องหมายถูก), favicon, `mark.png` (สัญลักษณ์พื้นโปร่งใสบนการ์ดร่วมทดสอบ), ภาพแชร์ลิงก์ `og-image.png` (1200×630) — โลโก้ทำจากงานที่มนุษย์ออกแบบ (ไม่ใช้ AI สร้างภาพ): ตัว T = ฟอนต์ Noto Sans Thai (OFL), เครื่องหมายถูก = Material Icons "check" ดัดแปลง (CC BY 4.0 → **ต้องคงบรรทัดเครดิต `.footer-credit` ท้ายหน้า index/guide/privacy-policy**) |
 | `assets/img/screens/` | ภาพหน้าจอแอปจริง (WebP 600×1298) |
 | `robots.txt`, `sitemap.xml` | สำหรับเครื่องมือค้นหา |
 
